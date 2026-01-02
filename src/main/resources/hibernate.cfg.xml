@@ -1,0 +1,41 @@
+<?xml version='1.0' encoding='utf-8'?>
+
+<!DOCTYPE hibernate-configuration PUBLIC
+        "-//Hibernate/Hibernate Configuration DTD 3.0//EN"
+        "http://www.hibernate.org/dtd/hibernate-configuration-3.0.dtd">
+<hibernate-configuration>
+    <session-factory>
+        <!-- Database connection properties -->
+        <property name="hibernate.connection.driver_class">org.postgresql.Driver</property>
+        <property name="hibernate.connection.url">jdbc:postgresql://localhost:5432/myhiber</property>
+        <property name="hibernate.connection.username">postgres</property>
+        <property name="hibernate.connection.password">manish</property>
+        <property name="hibernate.dialect">org.hibernate.dialect.PostgreSQLDialect</property>
+
+        <!-- Optional properties
+         1. property to check which query is written by this
+         -->
+        <property name="hibernate.show_sql">true</property>
+        <property name="format_sql">true</property>
+        <!--
+        When we want to create table using mapping just map class and automatically table wil get created by this
+        update it will check database and create a table if not present
+        create if we pass create always create a new table in database-->
+        <property name="hibernate.hbm2ddl.auto">update</property>
+<!--        <mapping class="com.tutorial.Student"/>-->
+<!--        <mapping class="com.tutorial.Address"/>-->
+<!--        <mapping class="com.map.Question"/>-->
+<!--        <mapping class="com.map.Answer"/>-->
+<!--        <mapping class="com.map.IDCard"/>-->
+<!--        <mapping class="com.map.Employee"/>-->
+<!--        <mapping class="com.map.Emp"/>-->
+<!--        <mapping class="com.map.Department"/>-->
+<!--        <mapping class="com.map.Students"/>-->
+<!--        <mapping class="com.map.Certifate"/>-->
+       <!-- <mapping class="com.map.Order"/>
+        <mapping class="com.map.Customer"/>-->
+        <mapping class="com.map.Studentss"/>
+        <mapping class="com.map.Course"/>
+
+    </session-factory>
+</hibernate-configuration>

@@ -1,0 +1,98 @@
+Hibernate is Object relational model (ORM) .it is framework that maps java classes with table and java
+objects to table rows automatically.
+
+Why do we use hibernate?
+Less boilerplate code
+Database independence/portability
+Powerful query language (HQL hibernate query language)
+performance optimization by providing 1.lazy loading and 2.caching behaviour
+
+
+
+Architecture layer of hibernate
+Java Application its contains the business logic ,works with POJO's (Entity class)
+Hibernate Framework layer its contains configuration,session factory,session,transaction,query,criteria.
+Hibernate backend layer it contains JTA (java transaction api),jdbc(java database connectivity api),JNDI
+(java naming directory interface)
+Database layer
+
+
+Configuration object:- The first object we create which reads the configuration file
+1)
+Configuration configuration=new Configuration();
+then we call configure method and pass the configuration file .
+2)
+SessionFactory factory=configuration.buildSessionFactory();
+Usually we create one object for the whole application it is thread safe
+3)
+Through session factory reference we get the session object which is not thread safe
+
+Session session=factory.openSession();
+
+save();   this method is used to save the rows details in database by passing object of student and return the
+generated primary key.
+get(): this method will get details from database is not found there also it will return.
+null.
+
+if we don't know that object is present in database or not then we always call get method.
+
+load(): this method also search first in cache then in database if object not found then it throw
+ObjectNotFoundException.
+When we sure that object is present then we should use load() to  fetch object from database.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Object lifecycle in hibernate
+There are four state of object in hibernate
+1.Transient:- When we create object of entity class and set all the fields it is the transient state of object
+2.persistent: When we save the object with session.save(obj) then it will saved in database and also with session object
+             it is transient state
+3.Detached:- after closing the session or clear object will have with database but not with session it is detached
+state
+4.removed state:-
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
